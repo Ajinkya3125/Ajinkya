@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGRS - Student Grievance Redressal System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    /* General Styles */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafb;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: white;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #0ea5e9;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links li {
+      font-size: 18px;
+    }
+
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #0ea5e9;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background-color: #0ea5e9;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #0284c7;
+    }
+
+    .btn-secondary {
+      background-color: white;
+      color: #0ea5e9;
+      border: 1px solid #0ea5e9;
+    }
+
+    .btn-secondary:hover {
+      background-color: #f3f4f6;
+    }
+
+    .btn-warning {
+      background-color: #f59e0b;
+      color: white;
+    }
+
+    .btn-warning:hover {
+      background-color: #d97706;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(to right, #7F00FF, #1e52b9, #bd3bc8);
+      color: white;
+      height: 300px;
+      text-align: center;
+      padding: 100px 20px;
+      border-radius: 0 0 30px 30px;
+    }
+
+    .hero h2 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    /* Additional Cards Section */
+    .additional-cards {
+      padding: 40px 20px;
+      background-color: #f9fafb;
+      text-align: center;
+    }
+
+    .additional-cards .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .additional-card {
+      background-color: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s;
+    }
+
+    .additional-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .card {
+      background-color: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+      color: #0ea5e9;
+    }
+
+    .process-section {
+      padding: 80px 20px;
+      background-color: white;
+      text-align: center;
+    }
+
+    .process-section h3 {
+      font-size: 36px;
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    /* Grievance Cards */
+    .grievance-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .card {
+        
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .card-text {
+      font-size: 16px;
+      color: #4b5563;
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(to right, #7F00FF, #1e52b9, #bd3bc8);
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 40px;
+      border-radius: 30px 30px 0 0;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <h1 class="logo">SGRS.com</h1>
+      <ul class="nav-links">
+        <li><a href="Home_Grievance.html"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="gv.html"><i class="fas fa-file-alt"></i> Grievance</a></li>
+        <li><a href="student_status.php"><i class="fas fa-chart-line"></i> Status</a></li>
+        <li><a href="policy.html"><i class="fas fa-circle-info"></i> Policy and Guidelines</a></li>
+        <li><a href="feedback1.html"><i class="fas fa-comment-dots"></i> Feedback</a></li>
+        <li><a href="About.html"><i class="fas fa-user"></i> About Us</a></li>
+        <li>
+          <a href="logout.php" class="btn btn-primary"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h2>Welcome to the Student Grievance Redressal System</h2>
+      <p>Submit, Track, and Resolve your grievances efficiently.</p>
+    </div>
+  </section>
+
+  <!-- Grievance Cards Section -->
+  <div class="container">
+    <h1 style="font-size:40px;text-align: center;font-family: 'Montserrat', sans-serif;">Some Types of Grievances</h1>
+    <div class="grievance-container">
+      <div class="card">
+        <img src="img/anti.jpg" alt="Anti-Ragging Image">
+        <div class="card-body">
+          <h4 class="card-title">Anti-Ragging</h4>
+          <p class="card-text">Several highly reputed Indian colleges, especially medical ones, have a history of ragging.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/scholarship.jpg" alt="Scholarship Issue Image">
+        <div class="card-body">
+          <h4 class="card-title">Scholarship Issue</h4>
+          <p class="card-text">A scholarship is a form of financial aid awarded to students for further education.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/lecture.jpg" alt="Faculty Image">
+        <div class="card-body">
+          <h4 class="card-title">Faculty</h4>
+          <p class="card-text">A formal or informal complaint about lecture-related issues.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/sport.jpg" alt="Sports Image">
+        <div class="card-body">
+          <h4 class="card-title">Sports</h4>
+          <p class="card-text">Issues regarding sports equipment, events, or facilities.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/computer.jpg" alt="Practical Labs Image">
+        <div class="card-body">
+          <h4 class="card-title">Practical Labs</h4>
+          <p class="card-text">Issues related to practical lab sessions or equipment.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/library.jpg" alt="Library Image">
+        <div class="card-body">
+          <h4 class="card-title">Library</h4>
+          <p class="card-text">Concerns related to library resources and services.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grievance Process Section -->
+  <section class="process-section">
+    <div class="container">
+      <h3>How it Works <i class="fas fa-cogs text-yellow"></i></h3>
+      <div class="grid">
+        <div class="card">
+          <i class="fas fa-file-alt icon"></i>
+          <h4>Submit Grievance</h4>
+          <p>Fill out the form and provide all necessary details.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-hourglass-half icon"></i>
+          <h4>Track Status</h4>
+          <p>Check real-time status updates on your grievances.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-check-circle icon"></i>
+          <h4>Resolution</h4>
+          <p>Fill out the feedback form once your grievance is resolved.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Additional Cards Section from First File -->
+  <section class="additional-cards">
+    <div class="container">
+      <h1 style="font-size:40px;">Explore More</h1>
+      <div class="grid">
+        <div class="additional-card">
+          <h4>Student Grievance Policy</h4>
+          <p>Understand the policies and guidelines for grievance redressal.</p>
+        </div>
+        <div class="additional-card">
+          <h4>Admin Guidelines</h4>
+          <p>Step-by-step instructions for managing grievances effectively.</p>
+        </div>
+        <div class="additional-card">
+          <h4>Feedback System</h4>
+          <p>Provide valuable feedback to improve our grievance process.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Student Grievance Redressal System. All Rights Reserved.</p>
+  </footer>
+
+</body>
+
+</html>

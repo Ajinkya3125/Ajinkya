@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Student Grievance System</title>
+    <style>
+        /* Global Styles */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: none; /* Removed login form display */
+        }
+
+        .login-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-box input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .login-box button {
+            background: #ff6600;
+            color: white;
+            border: none;
+            padding: 12px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .login-box button:hover {
+            background: #cc5500;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            height: 100%;
+            background: linear-gradient(180deg, #6600ff, #ff0066);
+            color: white;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding-top: 60px;
+            box-shadow: 5px 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 20px;
+            /*background: linear-gradient(180deg, #ffcc00, #ff6699);*/
+            background: linear-gradient(to right, #7F00FF, #1e52b9, #bd3bc8);
+            min-height: 100vh;
+        }
+
+        /* Top Navbar */
+        .top-nav {
+            background: #ff0066;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            position: fixed;
+            width: calc(100% - 260px);
+            top: 0;
+            left: 260px;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Dashboard Sections */
+        .section {
+            background: white;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Colorful Buttons */
+        .btn {
+            display: inline-block;
+            background: #0099ff;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0066cc;
+        }
+        .logout-btn {
+            background-color:red;
+            font-size: 16px;
+            text-align: center;
+            width:65px;
+        }
+        .logout-btn:hover {
+            background-color: #d72424;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Admin Dashboard -->
+    <div class="dashboard" id="dashboard">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2 style="text-align: center; padding: 10px;">Admin Panel</h2>
+            
+            <a href="admin_dashboard.php" style="font-size:18px;">📜 Manage Grievances</a>
+            <a href="student_record.php" style="font-size:18px;">📂 Student Records</a>
+            <a href="admin_reports.php" style="font-size:18px;">📊 Reports</a>
+            <a href="admin_settings.php" style="font-size:18px;">⚙ Settings</a>
+            <div class="ms-auto">
+                <a href="logout.php" class="btn logout-btn">Log Out</a>
+            </div>
+        </div>
+
+        <!-- Top Navigation Bar -->
+        <div class="top-nav">
+            Student Grievance System - Admin Panel
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="section">
+                <h3>Welcome, Admin 🎉</h3>
+                <p>Manage student grievances, reports, and more from here.</p>
+                <a href="admin_reports.php" class="btn">View Reports</a>
+            </div>
+
+            <div class="section">
+                <h3>📩 Recent Grievances</h3>
+                <p>View the latest grievances submitted by students.</p>
+                <a href="student_record.php" class="btn">Check Now</a>
+            </div>
+
+            <!--<div class="section">
+                <h3>📈 System Reports</h3>
+                <p>Generate and analyze reports for grievances.</p>
+                <a href="#" class="btn">Generate Report</a>
+            </div>-->
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Logout Function
+        function logout() {
+            document.getElementById("dashboard").style.display = "none";
+            alert("You have logged out.");
+        }
+
+        // Directly show dashboard on load (no login step required)
+        document.getElementById("dashboard").style.display = "block";
+    </script>
+
+</body>
+</html>

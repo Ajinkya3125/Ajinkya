@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Grievance</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #7F00FF, #1e52b9, #bd3bc8);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            text-align: center;
+        }
+        h2 {
+            color: #5e35b1;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+            text-align: left;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .error-message {
+            color: red;
+            font-size: 12px;
+            text-align: left;
+            margin-bottom: 10px;
+        }
+        button {
+            background: linear-gradient(45deg, #ff6600, #ff0066);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 25px;
+            margin-top: 10px;
+            transition: transform 0.3s ease;
+        }
+        button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(45deg, #ff0066, #ff6600);
+        }
+        .sub-options {
+            display: none;
+            text-align: left;
+            margin-top: 10px;
+        }
+        .checkbox-group {
+            text-align: left;
+            margin-top: 5px;
+        }
+        .checkbox-group label {
+            display: block;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Grievance Form</h2>
+        <form id="grievanceForm" action="gv.php" method="POST" enctype="multipart/form-data">
+            
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+            <div id="nameError" class="error-message"></div>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <div id="emailError" class="error-message"></div>
+
+            <label for="course">Course:</label>
+            <input type="text" id="course" name="course" required>
+            <div id="courseError" class="error-message"></div>
+
+            <label for="student_id">Student ID:</label>
+            <input type="text" id="student_id" name="student_id" required>
+            <div id="studentIdError" class="error-message"></div>
+
+            <label for="class">Class:</label>
+            <select id="class" name="class" required>
+                <option value="">Select Class</option>
+                <option value="FY">First Year (FY)</option>
+                <option value="SY">Second Year (SY)</option>
+                <option value="TY">Third Year (TY)</option>
+            </select>
+
+            <label for="grievance_type">Grievance Type:</label>
+            <select id="grievance_type" name="grievance_type" required>
+                <option value="">Select Type</option>
+                <option value="Academic">Academic</option>
+                <option value="Administrative">Administrative</option>
+                <option value="Infrastructure">Infrastructure</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <div class="sub-options" id="otherOptions">
+                <label>Select Specific Issue:</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="other_issues[]" value="Canteen"> Canteen</label>
+                    <label><input type="checkbox" name="other_issues[]" value="Library"> Library</label>
+                    <label><input type="checkbox" name="other_issues[]" value="Gym"> Gym</label>
+                    <label><input type="checkbox" name="other_issues[]" value="Sports"> Sports</label>
+                    <label><input type="checkbox" name="other_issues[]" value="Parking"> Parking Issues</label>
+                </div>
+            </div>
+            
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" required></textarea>
+
+            <label for="file">Upload Supporting Document (Optional):</label>
+            <input type="file" id="file" name="file">
+
+            <button type="submit">Submit Grievance</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("grievanceForm").addEventListener("submit", function(event) {
+            let valid = true;
+
+            // Name Validation (Only Alphabets)
+            let name = document.getElementById("name").value.trim();
+            if (!/^[A-Za-z\s]+$/.test(name)) {
+                document.getElementById("nameError").innerText = "Please enter your name in characters only!";
+                valid = false;
+            } else {
+                document.getElementById("nameError").innerText = "";
+            }
+
+            // Email Validation (Must contain @ and .com)
+            let email = document.getElementById("email").value.trim();
+            if (!/\S+@\S+\.\S+/.test(email)) {
+                document.getElementById("emailError").innerText = "Your email is invalid!";
+                valid = false;
+            } else {
+                document.getElementById("emailError").innerText = "";
+            }
+
+            // Course Validation (Only Alphabets)
+            let course = document.getElementById("course").value.trim();
+            if (!/^[A-Za-z\s]+$/.test(course)) {
+                document.getElementById("courseError").innerText = "Please write your course name in alphabets only!";
+                valid = false;
+            } else {
+                document.getElementById("courseError").innerText = "";
+            }
+
+            // Student ID Validation (Max 4 Digits)
+            let studentId = document.getElementById("student_id").value.trim();
+            if (!/^\d{1,10}$/.test(studentId)) {
+                document.getElementById("studentIdError").innerText = "Invalid! Please enter 10 digits.";
+                valid = false;
+            } else {
+                document.getElementById("studentIdError").innerText = "";
+            }
+
+            if (!valid) {
+                event.preventDefault();
+            }
+        });
+
+        // Show sub-options if "Other" is selected
+        document.getElementById("grievance_type").addEventListener("change", function() {
+            if (this.value === "Other") {
+                document.getElementById("otherOptions").style.display = "block";
+            } else {
+                document.getElementById("otherOptions").style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>

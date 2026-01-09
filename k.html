@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worker.vom - Your Local Services Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+    .btn-animate {
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+    .btn-animate:hover {
+      transform: translateY(-5px) scale(1.05);
+    }
+  </style>
+</head>
+
+
+<body class="bg-gray-50 font-sans">
+
+
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex justify-between items-center py-4">
+        <h1 class="text-3xl font-bold text-cyan-600 flex items-center gap-2">
+          <i class="fas fa-briefcase"></i> Worker.com
+        </h1>
+        <ul class="flex space-x-6 text-gray-700 text-lg items-center">
+          <li><a href="#" class="flex items-center gap-2 hover:text-cyan-600 transition"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li><a href="#" class="flex items-center gap-2 hover:text-cyan-600 transition"><i class="fas fa-concierge-bell"></i> Services</a></li>
+          <li><a href="#" class="flex items-center gap-2 hover:text-cyan-600 transition"><i class="fas fa-circle-info"></i> About Us</a></li>
+          <li><a href="#" class="flex items-center gap-2 hover:text-cyan-600 transition"><i class="fas fa-phone"></i> Contact</a></li>
+          <li>
+            <a href="#" class="flex items-center gap-2 bg-cyan-600 text-white px-4 py-2 rounded-full hover:bg-cyan-700 transition btn-animate">
+              <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!--hero-->
+  <section class="bg-gradient-to-r from-teal-400 to-cyan-500 py-28 text-center text-white shadow-2xl rounded-b-3xl">
+    <div class="max-w-4xl mx-auto px-6 flex flex-col items-center justify-center">
+      <h2 class="text-6xl font-extrabold mb-6 leading-tight drop-shadow-lg">Find Trusted Local Services</h2>
+      <p class="text-2xl mb-8 opacity-90">Connecting you with skilled professionals effortlessly.</p>
+      <div class="flex flex-col sm:flex-row gap-6 mt-6">
+        <button class="px-8 py-4 bg-white text-cyan-600 font-bold rounded-full shadow-lg hover:bg-gray-100 transition flex items-center gap-3 btn-animate">
+          <i class="fas fa-user-plus"></i> Register as Service Provider
+        </button>
+        <button class="px-8 py-4 bg-yellow-400 text-white font-bold rounded-full shadow-lg hover:bg-yellow-500 transition flex items-center gap-3 btn-animate">
+          <i class="fas fa-briefcase"></i> Register as Work Seeker
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Services -->
+  <section class="py-16 max-w-7xl mx-auto px-6">
+    <h3 class="text-4xl font-bold text-center mb-12">Popular Services <i class="fas fa-star text-yellow-500"></i></h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
+      <div class="bg-white rounded-3xl shadow-xl p-8 text-center hover:shadow-2xl hover:scale-105 transition btn-animate">
+        <i class="fas fa-faucet text-teal-500 text-5xl mb-6"></i>
+        <h4 class="text-2xl font-semibold mb-2">Plumbing</h4>
+        <p class="text-gray-600">Expert plumbers for quick fixes.</p>
+      </div>
+      <div class="bg-white rounded-3xl shadow-xl p-8 text-center hover:shadow-2xl hover:scale-105 transition btn-animate">
+        <i class="fas fa-bolt text-cyan-500 text-5xl mb-6"></i>
+        <h4 class="text-2xl font-semibold mb-2">Electrician</h4>
+        <p class="text-gray-600">Qualified electricians at your service.</p>
+      </div>
+      <div class="bg-white rounded-3xl shadow-xl p-8 text-center hover:shadow-2xl hover:scale-105 transition btn-animate">
+        <i class="fas fa-broom text-yellow-500 text-5xl mb-6"></i>
+        <h4 class="text-2xl font-semibold mb-2">Cleaning</h4>
+        <p class="text-gray-600">Professional home cleaning services.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-16 bg-gray-100">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <h3 class="text-4xl font-bold mb-8">How It Works</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <div class="flex flex-col items-center">
+          <i class="fas fa-search text-cyan-600 text-5xl mb-4 animate-bounce"></i>
+          <h4 class="text-xl font-semibold">Find a Service</h4>
+          <p class="text-gray-600">Browse and select the service you need.</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <i class="fas fa-calendar-check text-teal-600 text-5xl mb-4 animate-bounce"></i>
+          <h4 class="text-xl font-semibold">Book an Appointment</h4>
+          <p class="text-gray-600">Schedule a time that suits you.</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <i class="fas fa-thumbs-up text-yellow-600 text-5xl mb-4 animate-bounce"></i>
+          <h4 class="text-xl font-semibold">Get the Job Done</h4>
+          <p class="text-gray-600">Enjoy top-quality service from professionals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-cyan-700 text-white text-center py-6 rounded-t-3xl">
+    <p class="text-lg flex items-center justify-center gap-2"><i class="fas fa-heart"></i>&copy; 2025 Worker.com. Empowering local services.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,841 @@
+1)<script>
+document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', function () {
+      // Remove active class from all tabs
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+
+      // Hide all forms
+      document.querySelectorAll('form').forEach(form => form.classList.add('hidden'));
+
+      // Activate the clicked tab and show the corresponding form
+      this.classList.add('active');
+      document.getElementById(this.dataset.form).classList.remove('hidden');
+    });
+  });
+
+  document.querySelectorAll('form').forEach(form => {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault(); // Prevent default form submission
+      alert(`Form submitted for ${this.id}`);
+    });
+  });
+</script>
+
+
+
+
+
+  2)<script>
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', function () {
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+
+            // Hide all forms
+            document.querySelectorAll('form').forEach(form => form.classList.add('hidden'));
+
+            // Activate the clicked tab and show the corresponding form
+            this.classList.add('active');
+            document.getElementById(this.dataset.form).classList.remove('hidden');
+        });
+    });
+
+    document.querySelectorAll('form').forEach(form => {
+        form.addEventListener('submit', function (event) {
+            event.preventDefault(); // Prevent default form submission
+            
+            // Determine which form is being submitted (student or department)
+            let userType = this.id === 'student-form' ? 'student' : 'department';
+            let email = this.querySelector('input[type="email"]').value;
+            let password = this.querySelector('input[type="password"]').value;
+
+            // Make the AJAX request to login.php
+            fetch('login.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: `userType=${userType}&email=${email}&password=${password}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Handle the response from PHP
+                if (data.status === 'success') {
+                    alert(data.message);
+                    // Optionally, redirect to another page or clear the form
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(error => {
+                alert('An error occurred. Please try again.');
+            });
+        });
+    });
+</script>
+
+
+
+
+
+
+3)<?php
+
+try {
+    // Create a new PDO instance for PostgreSQL
+    $pdo = new PDO("pgsql:host=localhost;dbname=Ajinkya", "postgres", "Admin@123");
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        include 'db_connection.php';
+        $name = htmlspecialchars(trim($_POST['name']));
+        $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            die("Invalid email format.");
+        }
+
+        $name = $_POST['name'];
+        $email = $_POST['email'];
+        $phone = htmlspecialchars(trim($_POST['phone']));
+        $enrollmentNo = htmlspecialchars(trim($_POST['enrollment-no']));
+        $department = htmlspecialchars(trim($_POST['department']));
+        $password = $_POST['password'];
+        $confirmPassword = $_POST['confirmPassword'];
+        
+        echo "<h1> $name.$email.$phone.$enrollmentNo.$department.$password.$confirmPassword </h1>";
+        
+        // Validate password
+        if ($password !== $confirmPassword) {
+            die("Passwords do not match.");
+        }
+
+        // Enforce password policies
+        if (strlen($password) < 8) {
+            die("Password must be at least 8 characters long.");
+        }
+
+        // Hash the password
+        
+
+        // Prepare SQL statement
+        $stmt = $pdo->prepare(
+            "INSERT INTO students (name, email, phone, enrollmentNo, department, password) 
+            VALUES (:name, :email, :phone, :enrollmentNo, :department, :password)"
+        );
+
+        // Execute the statement with error handling
+        try {
+            $stmt->execute([
+                ':name' => $name,
+                ':email' => $email,
+                ':phone' => $phone,
+                ':enrollmentNo' => $enrollmentNo,
+                ':department' => $department,
+                ':password' => $password,
+            ]);
+            echo "Registration successful!";
+        } catch (PDOException $e) {
+            if ($e->getCode() == '23505') { // Unique violation error code in PostgreSQL
+                echo "Email or Student ID already exists.";
+            } else {
+                echo "An unexpected error occurred. Please try again.";
+            }
+        }
+    }
+} catch (PDOException $e) {
+    echo "Database error: " . $e->getMessage();
+}
+?>
+
+
+
+
+4)<script>
+    // Handle tab switching (student or department form)
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.login-form').forEach(form => form.classList.add('hidden'));
+
+        this.classList.add('active');
+        document.getElementById(this.dataset.form).classList.remove('hidden');
+      });
+    });
+
+    // Handle password visibility toggle
+    function togglePasswordVisibility(iconId, passwordFieldId) {
+      const passwordField = document.getElementById(passwordFieldId);
+      const icon = document.getElementById(iconId);
+      const fieldType = passwordField.type;
+      if (fieldType === 'password') {
+        passwordField.type = 'text';
+        icon.innerHTML = '<i class="fas fa-eye-slash"></i>';
+      } else {
+        passwordField.type = 'password';
+        icon.innerHTML = '<i class="fas fa-eye"></i>';
+      }
+    }
+
+    // Password visibility for student
+    document.getElementById('eye-icon-student').addEventListener('click', function() {
+      togglePasswordVisibility('eye-icon-student', 'student-password');
+    });
+
+    // Password visibility for department
+    document.getElementById('eye-icon-department').addEventListener('click', function() {
+      togglePasswordVisibility('eye-icon-department', 'department-password');
+    });
+
+    // Handle form submission using AJAX
+    document.querySelectorAll('.login-form').forEach(form => {
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();  // Prevent form submission
+
+        let formData = new FormData(this);
+        let userType = this.id === 'student-form' ? 'student' : 'department';
+        formData.append('userType', userType);
+
+        fetch('stud_dep_login.php', {
+          method: 'POST',
+          body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === 'success') {
+            alert(data.message);  // Show success message
+            window.location.href = 'dashboard.html'; // Redirect on success
+          } else {
+            alert(data.message);  // Show error message
+          }
+        })
+        .catch(error => {
+          console.error('There was a problem with the fetch operation:', error);
+          alert('An error occurred. Please try again.');
+        });
+      });
+    });
+  </script>
+
+
+
+5)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grievance Redressal System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+        
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+        header {
+            background-color: #462b79;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+        header h1 {
+            font-size: 18px;
+            margin: 0;
+        }
+        header h2 {
+            font-size: 20px;
+            margin: 0;
+        }
+        header h3 {
+            font-size: 30px;
+            margin: 0;
+        }
+        .navbar {
+            background-color: #d3b84e;
+        }
+        .navbar .nav-link {
+            color: white !important;
+            font-weight: bold;
+        }
+        .navbar .nav-link:hover {
+            color: black !important;
+        }
+        .navbar .logout-btn {
+            background-color: #ff4d4d;
+            color: white;
+            font-weight: bold;
+            border: none;
+        }
+        .navbar .logout-btn:hover {
+            background-color: #e60000;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .before-after {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .before-after div {
+            flex: 1;
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #462b79;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h3>STUDENT GRIEVANCE REDRESSAL SYSTEM</h3>
+    </header>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="nav-item">
+                    <img src="img/logo.jpg" alt="logo" style="width:60px;border-radius: 50%;">
+                </div>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="Home_Grievance.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gv.html">Grievance</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="status.html">Status</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="policy.html">Policy and Guidelines</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="feedback1.html">Feedback</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="About_us.html">About Us</a>
+                    </li>
+                </ul>
+                <div class="ms-auto">
+                    <a href="Login1.html" class="btn logout-btn">Log Out</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div>
+        <img src="img/c.jpg" alt="Complaint Image" class="img-fluid mb-2" style="width:100%;">
+    </div>
+    <div style="width: 100%;">
+        <p class="text-center" style="width:100%;">This platform is designed to address and resolve the grievances of students promptly and effectively. It ensures transparency and accountability in handling complaints to create a better learning environment.</p>
+        <h3 class="mt-4" style="text-align: center;">Before and After: Work Done by the Grievance System</h3>
+        <div class="before-after">
+            <div>
+                <h4>Before Implementation</h4>
+                <img src="img/image5.jpg" alt="Before Work Done" class="img-fluid mb-2" style="border: 1px solid #ddd; border-radius: 10px;width:550px;height:450px;">
+                <ul>
+                    <li>Students had no proper platform to report issues.</li>
+                    <li>Complaints were often delayed or ignored.</li>
+                    <li>Lack of transparency in grievance resolution.</li>
+                    <li>Inadequate support for resolving financial or academic issues.</li>
+                    <li>Limited communication between students and authorities.</li>
+                </ul>
+            </div>
+            <div>
+                <h4>After Implementation</h4>
+                <img src="img/image2.jpg" alt="After Work Done" class="img-fluid mb-2" style="border: 1px solid #ddd; border-radius: 10px;height:450px;width:550px;">
+                <ul>
+                    <li>Dedicated platform for filing and tracking grievances.</li>
+                    <li>Faster resolution of complaints.</li>
+                    <li>Transparent and efficient grievance handling.</li>
+                    <li>Proactive support for financial and academic challenges.</li>
+                    <li>Improved communication and accountability.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3 class="mt-5">Procedure for Redressal of Grievances by Students</h3>
+        <p>The Student Grievance Redressal System follows a structured and transparent process to ensure that every complaint is handled efficiently and fairly. Here is the step-by-step procedure:</p>
+        <ul>
+            <li><strong>Filing the Grievance:</strong> Students can log in to the grievance portal and submit their complaints through a user-friendly interface. All necessary details, such as the nature of the grievance, supporting documents, and contact information, must be provided.</li>
+            <li><strong>Grievance Acknowledgment:</strong> Upon submission, the system generates a unique grievance ID for tracking purposes. An acknowledgment is sent to the student via email or SMS.</li>
+            <li><strong>Assessment and Classification:</strong> The grievance cell reviews the complaint, categorizes it based on its nature (academic, financial, behavioral, etc.), and forwards it to the concerned authority or department.</li>
+            <li><strong>Investigation and Resolution:</strong> The assigned department investigates the grievance, consults relevant parties, and proposes a resolution within a predefined timeframe.</li>
+            <li><strong>Feedback and Closure:</strong> Once resolved, the student is informed of the outcome. They are encouraged to provide feedback on the resolution process. If the student is dissatisfied, they can escalate the grievance to higher authorities.</li>
+        </ul>
+        <p>This systematic approach ensures that grievances are addressed promptly and fairly, fostering trust and enhancing the student experience.</p>
+
+        <h3 class="mt-5">Why Should You Use This System?</h3>
+        <p>The Student Grievance Redressal System is designed to create a supportive and inclusive environment where students feel heard and valued. By using this system, you can:</p>
+        <ul>
+            <li>Ensure your concerns are addressed promptly and fairly, fostering trust in the institution's commitment to student welfare.</li>
+            <li>Contribute to a culture of transparency and accountability, where each voice matters and every issue is given importance.</li>
+            <li>Promote a collaborative and positive atmosphere where students and administrators work together to enhance the learning experience.</li>
+            <li>Benefit from structured and efficient processes that reduce delays in addressing issues, ensuring a smoother resolution journey.</li>
+            <li>Empower students to actively participate in shaping a better academic environment, paving the way for future improvements.</li>
+        </ul>
+
+        <p>Institutions with an effective grievance redressal system see improved satisfaction levels among students, leading to better academic performance and a stronger institutional reputation. It also demonstrates the organization's commitment to upholding students' rights and well-being.</p>
+
+        <h3 class="mt-5">Other Organizations Implementing Similar Systems</h3>
+        <p>Grievance redressal systems are becoming a standard practice in educational and professional organizations globally. Some notable examples include:</p>
+        <ul>
+            <li><strong>University Grants Commission (UGC) Grievance Portal:</strong> A dedicated platform for students to raise issues
+            <li><strong>Indian Institute of Technology (IITs):</strong> IITs have established grievance cells to ensure fair and timely resolution of student complaints, maintaining their reputation for excellence.</li>
+            <li><strong>National Institute of Technology (NITs):</strong> NITs have implemented robust systems to address student concerns, focusing on improving the overall campus experience.</li>
+            <li><strong>State Universities:</strong> Many state universities in India have adopted grievance redressal mechanisms to address the diverse needs of their student communities.</li>
+            <li><strong>Private Institutions:</strong> Leading private universities and colleges are investing in technology-driven platforms to streamline grievance resolution, ensuring student satisfaction.</li>
+            <li><strong>International Universities:</strong> Universities worldwide, such as Harvard and Cambridge, emphasize the importance of student welfare through comprehensive grievance handling policies.</li>
+        </ul>
+    
+        <p>These examples highlight the growing recognition of the importance of grievance redressal systems in fostering an inclusive and supportive educational environment. By implementing such a system, institutions can ensure better communication, resolve conflicts efficiently, and uphold the values of fairness and accountability.</p>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 Student Grievance Redressal System. All Rights Reserved.</p>
+        <p>Contact us at <a href="mailto:info@sgrs.com">info@sgrs.com</a></p>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+    </html>
+
+
+
+
+
+
+    6)
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Admin - Student Grievance Redressal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #e3f2fd;
+            font-family: Arial, sans-serif;
+        }
+        header {
+            background: linear-gradient(90deg, #ff6f61, #de1f8d);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            font-weight: bold;
+        }
+        .navbar {
+            background: linear-gradient(90deg, #007bff, #6610f2);
+        }
+        .navbar .nav-link {
+            color: white !important;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        .table-container {
+            margin-top: 20px;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            background: linear-gradient(90deg, #ff6f61, #de1f8d);
+            color: white;
+            font-weight: bold;
+        }
+        .btn {
+            border-radius: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Department Admin Panel</h1>
+        <h2>Student Grievance Redressal System</h2>
+    </header>
+    
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand text-white" href="#">Dashboard</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Manage Grievances</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Settings</a>
+                    </li>
+                </ul>
+                <div class="ms-auto">
+                    <button class="btn btn-danger">Log Out</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h2 class="text-center text-primary">Manage Student Grievances</h2>
+        <div class="table-container">
+            <table class="table table-bordered table-striped">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Grievance ID</th>
+                        <th>Student Name</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>GR1234</td>
+                        <td>Rohan Roe</td>
+                        <td>Academic</td>
+                        <td><span class="badge bg-warning">Pending</span></td>
+                        <td>
+                            <button class="btn btn-success btn-sm">Resolve</button>
+                            <button class="btn btn-danger btn-sm">Reject</button>
+                            <button class="btn btn-info btn-sm">View</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>GR5678</td>
+                        <td>Isha Sharma</td>
+                        <td>Financial</td>
+                        <td><span class="badge bg-success">Resolved</span></td>
+                        <td>
+                            <button class="btn btn-info btn-sm">View</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 Student Grievance Redressal System. All Rights Reserved.</p>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+    
+
+
+
+
+
+8)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grievance Form</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    
+    <style>
+        /* General Styles */
+        header {
+            background-color:#462b79;
+            color:white;
+            height:100px;
+            padding:15px 0;
+            text-align: justify;
+            display:flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        header h1 {
+            margin:0;
+            font-size:24px;
+            font-weight:bold;
+        }
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+h2 {
+    text-align: center;
+    color: white;
+    font-weight:bold;
+    margin-bottom: 20px;
+}
+
+.form-container {
+    width: 90%;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+fieldset {
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    background: #f9f9f9;
+}
+
+legend {
+    font-size: 1.2em;
+    color: #462b79;
+    font-weight: bold;
+    padding: 0 10px;
+    font-style:normal;
+}
+
+label {
+    font-weight: 500;
+    margin-top: 10px;
+    display: block;
+    color: #555;
+}
+
+input[type="text"], input[type="email"], input[type="date"], textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 1em;
+    background: #f5f5f5;
+}
+
+input[type="file"] {
+    padding: 5px;
+}
+
+textarea {
+    resize: none;
+}
+footer {
+    background-color: #462b79;
+    text-align:center;
+    padding:10px;
+    color:white;
+    margin-top: 40px;
+}
+footer p {
+    margin:0;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 1em;
+    color: #fff;
+    width:100%;
+    background: #462b79;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #7a319c;
+}
+
+/* Form Footer */
+.form-footer {
+    text-align: center;
+}
+
+/* Checkboxes */
+input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+/* Links */
+a {
+    color: #462b79;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .form-container {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Student Grievance Portal</h1>
+    </header>
+    <h2>Student Grievance Form</h2>
+    <div class="form-container">
+            <form action="grievance_form_back.php" method="POST">
+            <!-- Personal Information Section -->
+            <fieldset>
+                <legend>Personal Information</legend>
+                <label for="full-name">Full Name:</label>
+                <input type="text" id="full-name" name="full-name" required>
+
+                <label for="enrollment-no">Enrollment No:</label>
+                <input type="text" id="enrollment-no" name="enrollment-no" required>
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="contact-number">Contact Number:</label>
+                <input type="text" id="contact-number" name="contact-number" required>
+
+                <label for="department">Department:</label>
+                <select class="form-select" id="department" name="department" required>
+                    <option value="" disabled selected>Select Your Department</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Commerce">Commerce</option>
+                    <option value="Arts">Arts</option>
+                    <option value="Others">Others</option>
+                </select>
+
+                <label for="class">Class:</label>
+                <select class="form-select" id="class" name="class" required>
+                    <option value="" disabled selected>Select Your Class</option>
+                    <option value="First Year">First Year</option>
+                    <option value="Second Year">Second Year</option>
+                    <option value="Third Year">Third Year</option>
+                </select>
+
+            </fieldset>
+
+            <!-- Grievance Details Section -->
+            <fieldset>
+                <legend>Grievance Details</legend>
+                <label for="grievance-type">Grievance Type:</label>
+                <select class="form-select" id="grievance-type" name="grievance-type" required>
+                    <option value="" disabled selected>Select Grievance Type</option>
+                    <option value="Academic">Academic</option>
+                    <option value="Administrative">Administrative</option>
+                    <option value="Faculty/Staff">Faculty/Staff</option>
+                    <option value="Infrastructure">Infrastructure</option>
+                    <option value="Library">Library</option>
+                    <option value="Others">Others</option>
+                </select>
+
+                <label for="occurrence-date">Date of Occurrence:</label>
+                <input type="date" id="occurrence-date" name="occurrence-date" required>
+
+                <label for="grievance-title">Title of the Grievance:</label>
+                <input type="text" id="grievance-title" name="grievance-title" required>
+
+                <label for="grievance-description">Description of the Grievance:</label>
+                <textarea id="grievance-description" name="grievance-description" rows="4" required></textarea>
+            </fieldset>
+
+            <!-- Supporting Documents Section -->
+            <fieldset>
+                <legend>Upload Your Complain</legend>
+                <label for="supporting-files">Upload Files:</label>
+                <input type="file" id="supporting-files" name="supporting-files" multiple>
+            </fieldset>
+
+            <!-- Grievance Resolution Expectation -->
+            <fieldset>
+                <legend>Resolution Expectation</legend>
+                <label for="resolution-expectation">What resolution are you expecting?</label>
+                <textarea id="resolution-expectation" name="resolution-expectation" rows="3"></textarea>
+            </fieldset>
+
+            <!-- Priority Section -->
+            <fieldset>
+                <legend>Priority Level</legend>
+                <label for="priority">Grievance Severity:</label>
+                <select id="priority" name="priority" required>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Urgent">Urgent</option>
+                </select>
+            </fieldset>
+
+            <!-- Consent & Terms Section -->
+            <fieldset>
+                <legend>Acknowledgment</legend>
+                <label>
+                    <input type="checkbox" name="consent" required>
+                    I consent to the processing of my personal data for grievance resolution purposes.
+                </label>
+                <br>
+                <label>
+                    <input type="checkbox" name="terms" required>
+                    I agree to the <a href="#">terms and conditions</a> of the grievance redressal process.
+                </label>
+            </fieldset>
+
+            <!-- Submit Button -->
+            <div class="form-footer">
+                <button type="submit">Submit Grievance</button>
+            </div>
+        </form>
+    </div>
+    <footer>
+        <p>&copy; 2025 Student Grievance Redressal System. All Rights Reserved.</p>
+        <p>Contact us at <a href="#">info@sgrs.com</a></p>
+    </footer>
+</body>
+</html>
+    
+            
+  
+
+

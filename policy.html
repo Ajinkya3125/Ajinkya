@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policy and Guidelines - Grievance Redressal System</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Body */
+body {
+    background: linear-gradient(to right, #7F00FF, #1e52b9, #bd3bc8);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100vh;
+    padding: 20px;
+}
+
+/* Main Container */
+.container {
+    background-color: white;
+    width: 100%;
+    max-width: 800px;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    
+}
+
+header h1 {
+    font-size: 2.5em;
+    color: #007BFF;
+}
+
+header p {
+    font-size: 1.2em;
+    color: #555;
+}
+
+/* Policy, Process, and Guidelines Sections */
+section {
+    margin-bottom: 40px;
+
+}
+
+section h2 {
+    font-size: 2em;
+    color: #333;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+section p {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    color: #666;
+    text-align: center;
+}
+
+ul, ol {
+    margin: 20px auto;
+    width: 80%;
+    color: #555;
+}
+
+ul li, ol li {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+ul li::before {
+    content: "✔️";
+    margin-right: 10px;
+    color: green;
+}
+
+ol li::before {
+    content: "🔄";
+    margin-right: 10px;
+    color: blue;
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInFromTop {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Grievance Redressal System</h1>
+            <p>Policy and Guidelines</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Grievance Submission Policy -->
+            <section class="policy-section">
+                <h2>Grievance Submission Policy</h2>
+                <p>We value your feedback and take grievances seriously. Please follow the guidelines to submit your grievance accurately.</p>
+                <ul>
+                    <li>Ensure that the grievance is clear and detailed.</li>
+                    <li>Provide accurate contact information (email, phone number).</li>
+                    <li>Submit your grievance in the designated format.</li>
+                    <li>Follow up with the grievance resolution team if needed.</li>
+                </ul>
+            </section>
+
+            <!-- Process Flow Section -->
+            <section class="process-section">
+                <h2>Grievance Resolution Process</h2>
+                <p>The grievance resolution process includes the following steps:</p>
+                <ol>
+                    <li>Submit your grievance via the Grievance Form.</li>
+                    <li>The grievance will be reviewed by the administration team.</li>
+                    <li>You will be notified of the resolution status.</li>
+                    <li>If the grievance is unresolved, further actions will be taken.</li>
+                </ol>
+            </section>
+
+            <!-- Guidelines Section -->
+            <section class="guidelines-section">
+                <h2>Guidelines for Users</h2>
+                <p>To ensure that your grievance is processed efficiently, please adhere to the following guidelines:</p>
+                <ul>
+                    <li>Grievances should not contain any offensive language.</li>
+                    <li>Provide clear descriptions of the issues you are facing.</li>
+                    <li>Ensure that the grievance is related to services provided.</li>
+                    <li>For urgent issues, contact the support team directly.</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+    <script>
+        // JavaScript to toggle visibility of sections
+document.querySelectorAll('section').forEach(section => {
+    section.addEventListener('click', function() {
+        const content = this.querySelector('ul, ol, p');
+        content.style.display = content.style.display === 'none' ? 'block' : 'none';
+    });
+});
+    </script>
+</body>
+</html>
